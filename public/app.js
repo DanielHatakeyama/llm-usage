@@ -2,7 +2,7 @@ import { LABELS, FIELDS, apply, clean } from './layout.js';
 import { PRICES, price, usePrices } from './prices.js';
 
 /* ---------- Basics ---------- */
-const COLORS = ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b', '#0aac23', '#9887ef'], OTHER = '#7f93a5', HOUR = 3600, DAY = 86400;
+const COLORS = ['#7aa2f7', '#ff9e64', '#73daca', '#e0af68', '#bb9af7', '#9ece6a', '#f7768e'], OTHER = '#565f89', /* Tokyo Night */ HOUR = 3600, DAY = 86400;
 const TYPES = [['output', "Claude's answers", COLORS[0]], ['write', 'Saving to cache', COLORS[1]], ['read', 'Reading from cache', COLORS[2]], ['input', 'New input', COLORS[3]], ['search', 'Web searches', COLORS[4]]];
 const OPTIONS = { range: [['today', 'Today'], ['7', '7 days'], ['30', '30 days'], ['90', '90 days'], ['all', 'All']], metric: [['cost', 'Cost'], ['tokens', 'Tokens']] };
 const state = { range: '30', metric: 'cost', model: '', project: '', machine: '' }, opened = new Set(), sorts = {}, remember = () => { try { localStorage.setItem('view', JSON.stringify({ range: state.range, metric: state.metric })) } catch {} };
