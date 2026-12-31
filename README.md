@@ -15,7 +15,7 @@ Private dashboard of Claude Code usage, at https://usage.danielhatakeyama.com
 - The upload key is `~/.config/claude-usage/key.json` (Cloudflare Access service token "Usage uploader"). It can only add usage.
 
       node collector/collect.mjs --dry                  # show what would be sent
-      nix run nixpkgs#wrangler -- deploy                # put changes live
+      nix run nixpkgs#wrangler -- deploy                # put changes live by hand; a push to main does this and the migrations
 
 ## Automatic uploads
 
