@@ -1,0 +1,21 @@
+{
+  "name": "usage",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "usage.danielhatakeyama.com", "custom_domain": true }],
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-01",
+  // Every request goes through the login check, pages included.
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+  "d1_databases": [{ "binding": "DB", "database_name": "usage", "migrations_dir": "migrations" }],
+  // Runs the agent. The free allowance is 10,000 "neurons" a day.
+  "ai": { "binding": "AI" },
+  "vars": {
+    "AGENT_MODEL": "@cf/openai/gpt-oss-120b",
+    // Cloudflare Access: the team, the "Private subdomains" app, then the "Usage upload" app and the one key it accepts.
+    "ACCESS_TEAM": "https://danielhatakeyama.cloudflareaccess.com",
+    "ACCESS_AUD": "83463483672877b5445ef9b6724203d42e97c8b9eb1356b8bfed494b847b36a3",
+    "UPLOAD_AUD": "1b82ed63ce76b0c75982cbeb60dd5fa8b0725cc0e93693cca5db2062537e9902",
+    "UPLOAD_ID": "998f10baa991cee2f25aee524a9773c2.access"
+  }
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude usage</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M15 8 2 3l3 5-3 5z' fill='%23f08a4b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head><body>
+<header><a class="logo" href="https://danielhatakeyama.com" aria-label="Home" title="Home"><svg viewBox="0 0 56 48" width="51" height="44" aria-hidden="true"><path d="M28 3 53 19V41a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V19z" fill="#f6a86b" stroke="#f6a86b" stroke-width="5" stroke-linejoin="round"/><text x="28" y="37" text-anchor="middle" font-size="24" font-weight="800" letter-spacing="-.5" fill="#12263a">djh</text></svg></a><h1 id="title">Claude usage</h1><p id="status" role="status">Loading…</p></header>
+<div id="filters">
+  <div class="seg" id="range" role="group" aria-label="Period"></div>
+  <div class="seg" id="metric" role="group" aria-label="Measure"></div>
+  <select id="f-model" aria-label="Model"></select><select id="f-project" aria-label="Project"></select><select id="f-machine" aria-label="Computer"></select>
+  <span class="end"><button id="csv">Download CSV</button><button id="customize" aria-pressed="false">Customize</button></span>
+</div>
+<div id="editbar" hidden><p>Drag cards to move them, or use their buttons.</p><button id="add">Add a card</button><button id="settings">Page settings</button><button id="history">History</button><button id="undo">Undo</button></div>
+<main id="cards"></main>
+<footer><p>Costs are what the same usage would cost at Anthropic's API prices. On a Claude subscription you pay its flat price instead. <span id="notes"></span></p></footer>
+<button id="open-agent">Ask or change something</button>
+<aside id="agent" aria-label="Assistant" hidden>
+  <div class="head"><h2>Ask or change something</h2><button id="close-agent">Close</button></div>
+  <div id="log" aria-live="polite"></div>
+  <form id="say"><textarea id="words" rows="2" maxlength="2000" aria-label="Your message" placeholder="Add a chart of cost by effort"></textarea><button>Send</button></form>
+</aside>
+<dialog id="dialog"></dialog>
+<div id="toast" role="status" hidden></div>
+<div id="tip" hidden></div>
+<script src="/charts.js"></script><script type="module" src="/app.js"></script>
+</body></html>

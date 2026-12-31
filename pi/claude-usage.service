@@ -1,0 +1,10 @@
+[Unit]
+Description=Ask the laptop to upload its Claude usage to usage.danielhatakeyama.com
+
+[Service]
+Type=oneshot
+# This key can only start the upload. The laptop does the work and holds the upload key.
+ExecStart=/usr/bin/ssh -T -i %h/.ssh/usage_timer -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=20 -o StrictHostKeyChecking=yes -o UserKnownHostsFile=%h/.ssh/usage_timer_host djh@100.123.199.19
+TimeoutStartSec=360
+# 255: the laptop is asleep or off. It catches up next time.
+SuccessExitStatus=255
